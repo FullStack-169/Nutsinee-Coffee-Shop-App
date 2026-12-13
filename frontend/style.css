@@ -1,78 +1,72 @@
 :root { --cream: #fff8e1; --butter: #ffd966; --milk: #fffdf6; --coffee: #5a3e2b; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--cream); color: var(--coffee); font-family: 'Mali', sans-serif; }
-
-/* หัวเว็บลายกันสาดร้าน */
-header { text-align: center; padding: 48px 16px 24px; }
-header::before {
-  content: ''; position: absolute; inset: 0 0 auto; height: 28px;
-  background: radial-gradient(circle at 20px 8px, var(--butter) 20px, transparent 21px) 0 0 / 40px 28px;
+body {
+  margin: 0; font-family: 'Mali', sans-serif; color: var(--coffee);
+  background: var(--cream) radial-gradient(#ffe9a3 2px, transparent 3px) 0 0 / 28px 28px;
 }
-h1 { margin: 0; font-size: 2.4rem; }
-a { color: var(--coffee); }
-
-main { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; max-width: 960px; margin: auto; padding: 16px; }
-main.one { grid-template-columns: 1fr; }
-
-.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
-.card {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  background: var(--milk); border: 2px solid transparent; border-radius: 24px; padding: 20px;
+header { text-align: center; padding: 24px 16px 8px; }
+header h1 { margin: 0; }
+header a {
+  position: absolute; top: 16px; right: 16px; padding: 6px 14px; color: inherit; text-decoration: none;
+  background: var(--milk); border: 2px solid var(--butter); border-radius: 999px;
 }
-.card.active { border-color: var(--coffee); background: #fff0b8; }
-
-/* แก้วกาแฟวาดด้วย CSS */
+.mascot { font-size: 3.5rem; animation: bounce 2s infinite; }
+@keyframes bounce { 50% { transform: translateY(-8px) rotate(6deg); } }
+main { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; max-width: 1000px; margin: auto; padding: 16px; align-items: start; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--milk); border: 2px solid var(--butter); border-radius: 999px; padding: 6px 14px; }
+input:not([type=checkbox]), select { width: 100%; padding: 8px; margin-bottom: 8px; border: 2px solid var(--butter); border-radius: 12px; }
+.main-btn, #tabs .active { background: var(--butter); font-weight: 600; }
+#tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 24px; padding: 16px; box-shadow: 0 5px 0 #f3df9b; transition: transform .15s; }
+.card:hover { transform: translateY(-5px) rotate(-2deg); }
+/* แก้วสีตามเมนู */
 .cup {
-  width: 54px; height: 46px; margin-right: 12px; position: relative;
-  border: 3px solid var(--coffee); border-radius: 6px 6px 24px 24px;
+  width: 50px; height: 44px; margin: 4px 12px 4px 0; position: relative;
+  border: 2px solid var(--coffee); border-radius: 6px 6px 22px 22px;
   background: linear-gradient(#fff 30%, var(--drink) 30%);
 }
 .cup::after {
-  content: ''; position: absolute; right: -17px; top: 6px; width: 14px; height: 18px;
-  border: 3px solid var(--coffee); border-left: 0; border-radius: 0 12px 12px 0;
+  content: ''; position: absolute; right: -15px; top: 6px; width: 13px; height: 17px;
+  border: 2px solid var(--coffee); border-left: 0; border-radius: 0 12px 12px 0;
 }
-
-form, .ticket { background: var(--milk); border-radius: 24px; padding: 20px; margin-bottom: 16px; }
-label { display: block; margin-bottom: 12px; }
-input, select { width: 100%; padding: 10px; border: 2px solid var(--butter); border-radius: 12px; font: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; }
-form button, li button { background: var(--butter); border: 0; border-radius: 999px; padding: 10px 20px; font-weight: 600; }
-form button { width: 100%; }
-
-/* บัตรคิว */
+.price { background: var(--butter); border-radius: 999px; padding: 0 12px; }
+.box { background: var(--milk); border-radius: 24px; padding: 16px; margin-bottom: 16px; box-shadow: 0 5px 0 #f3df9b; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--butter); padding: 6px 0; }
 .ticket { display: flex; flex-direction: column; align-items: center; border: 3px dashed var(--butter); }
 .ticket[hidden] { display: none; }
-.ticket b { font-size: 4rem; line-height: 1.2; }
+.ticket strong { font-size: 4rem; line-height: 1.2; }
+.steps { display: flex; gap: 12px; font-size: 1.8rem; }
+.steps span { opacity: .25; }
+.steps .on { opacity: 1; }
+dialog { border: 4px solid var(--butter); border-radius: 24px; background: var(--milk); color: inherit; width: min(90%, 340px); }
+dialog label { display: block; margin-bottom: 8px; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px; align-items: start; }
+article { border: 2px solid var(--butter); border-radius: 16px; padding: 0 12px 12px; margin-bottom: 12px; }
+article button { width: 100%; margin-top: 8px; }
+@media (max-width: 700px) { main, .board { grid-template-columns: 1fr; } header a { position: static; display: inline-block; } }
 
-ul { list-style: none; padding: 0; }
-li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--milk); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
 
-@media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+.login { max-width: 320px; margin: 16px auto; text-align: center; }
+.login[hidden], .board[hidden] { display: none; }
+#logout { display: block; margin: 16px auto; }
+#logout[hidden] { display: none; }
 
-/* ===== แต่งให้น่ารักแบบแอป ===== */
-body {
-  background: var(--cream) radial-gradient(#ffe9a3 2px, transparent 3px) 0 0 / 28px 28px;
-  padding-bottom: 32px;
+#music { position: absolute; top: 16px; right: 16px; }
+footer { text-align: center; padding: 24px; font-size: .85rem; opacity: .6; }
+footer a { color: inherit; }
+header a.sub { position: static; display: inline-block; }
+@media (max-width: 700px) { #music { position: static; } }
+
+body { position: relative; min-height: 100vh; padding: 28px 0; }
+body::before, body::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 28px;
+  background: radial-gradient(circle at 20px 8px, var(--butter) 20px, transparent 21px) 0 0 / 40px 28px;
 }
-header h1::before { content: '🐻'; display: block; font-size: 3.5rem; }
-header p { margin: 8px 0 12px; }
-header a {
-  display: inline-block; padding: 6px 16px; border-radius: 999px;
-  background: var(--milk); border: 2px solid var(--butter); text-decoration: none;
-}
-h2::after { content: ' ✿'; color: #f2b705; }
-.card, form, li { box-shadow: 0 5px 0 #f3df9b; }
-.card { transition: transform .15s; }
-.card:hover { transform: translateY(-4px); }
-.card.active::after { content: '♥ เลือกแล้ว'; font-size: .85rem; }
-.card > span:not(.cup) { background: var(--butter); border-radius: 999px; padding: 2px 14px; }
+body::before { top: 0; }
+body::after { bottom: 0; transform: rotate(180deg); }
 
-/* หน้ายิ้มบนแก้ว */
-.cup {
-  background:
-    radial-gradient(circle at 32% 62%, var(--coffee) 3px, transparent 4px),
-    radial-gradient(circle at 68% 62%, var(--coffee) 3px, transparent 4px),
-    radial-gradient(ellipse at 50% 76%, #ff9f9f 5px, transparent 6px),
-    linear-gradient(#fff 30%, var(--drink) 30%);
-}
-button:focus-visible, a:focus-visible { outline: 3px solid var(--coffee); outline-offset: 2px; }
+header::before { content: '🌼 ☕ 🧁 ☕ 🌼'; display: block; font-size: 1.4rem; margin-bottom: 8px; }
+#music, header a { top: 40px; }

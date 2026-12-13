@@ -9,10 +9,20 @@
 </head>
 <body>
   <header>
-    <h1>คิวหลังร้าน</h1>
-    <a href="index.html">กลับหน้าร้าน</a>
+    <div class="mascot">👩‍🍳</div>
+    <h1>ครัวน้องหมี</h1>
+    <p id="summary"></p>
+    <p><a class="sub" href="menu.html">📋 จัดการเมนู</a></p>
+    <a href="index.html">🏠 หน้าร้าน</a>
   </header>
-  <main class="one"><ul id="queue"></ul></main>
+  <form id="login" class="box login">
+    <h2>🔒 สำหรับพนักงาน</h2>
+    <input type="password" id="pin" placeholder="รหัสพนักงาน" required>
+    <button class="main-btn">เข้าสู่ระบบ</button>
+    <p id="login-message"></p>
+  </form>
+  <div id="board" class="board" hidden></div>
+  <button id="logout" hidden>ออกจากระบบ</button>
   <script src="staff.js"></script>
 </body>
 </html>

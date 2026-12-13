@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จัดการเมนู</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📋 จัดการเมนู</h1>
+    <a href="staff.html">กลับไปดูคิว</a>
+  </header>
+  <main>
+    <section><ul id="list"></ul></section>
+    <form id="menu-form" class="box">
+      <h2 id="form-title">เพิ่มเมนู</h2>
+      <input id="name" placeholder="ชื่อเมนู" maxlength="30" required>
+      <input id="price" type="number" min="1" max="500" placeholder="ราคา" required>
+      <select id="type"><option>กาแฟ</option><option>ชา</option><option>นมและปั่น</option></select>
+      <label>สีเครื่องดื่ม <input id="color" type="color" value="#c89b6d"></label>
+      <button class="main-btn">บันทึก</button>
+      <button type="reset">ล้าง</button>
+      <p id="message"></p>
+    </form>
+  </main>
+  <script src="menu.js"></script>
+</body>
+</html>

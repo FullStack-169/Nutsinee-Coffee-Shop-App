@@ -4,36 +4,52 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Butter Bean Café</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
+    <div class="mascot">🐻</div>
     <h1>Butter Bean Café</h1>
-    <p>สั่งก่อน ไม่ต้องยืนรอ แล้วค่อยมารับตอนแก้วพร้อม</p>
-    <a href="staff.html">สำหรับพนักงาน</a>
+    <p>วันนี้ดื่มอะไรดีน้า</p>
+    <button type="button" id="music">🎵 เปิดเพลง</button>
   </header>
   <main>
     <section>
-      <h2>เลือกเครื่องดื่ม</h2>
+      <nav id="tabs"></nav>
       <div id="menu" class="menu"></div>
     </section>
     <aside>
-      <form id="order-form">
-        <label>ชื่อเล่น <input id="name" maxlength="30" required></label>
-        <label>ความหวาน
-          <select id="sweet">
-            <option>ไม่หวาน</option>
-            <option selected>หวานน้อย</option>
-            <option>หวานปกติ</option>
-          </select>
-        </label>
-        <p id="picked">ยังไม่ได้เลือกเมนู</p>
-        <button type="submit">สั่งเครื่องดื่ม</button>
+      <div id="ticket" class="box ticket" hidden></div>
+      <form id="order-form" class="box">
+        <h2>🧺 ตะกร้า</h2>
+        <ul id="cart"></ul>
+        <h3 id="total"></h3>
+        <input id="name" placeholder="ชื่อเล่น" maxlength="30" required>
+        <select id="pay">
+          <option>เงินสดที่เคาน์เตอร์</option>
+          <option>สแกน QR ที่เคาน์เตอร์</option>
+        </select>
+        <button class="main-btn">ยืนยันออเดอร์</button>
+        <p id="message"></p>
       </form>
-      <div id="ticket" class="ticket" hidden></div>
     </aside>
   </main>
+  <dialog id="options">
+    <form method="dialog">
+      <h2 id="drink-name"></h2>
+      <select id="temp"><option>เย็น</option><option>ร้อน</option></select>
+      <select id="sweet"><option>หวานน้อย</option><option>หวานปกติ</option><option>ไม่หวาน</option></select>
+      <label><input type="checkbox" id="pearl"> เพิ่มไข่มุก +10</label>
+      <label>จำนวน <input type="number" id="qty" min="1" max="10" value="1" required></label>
+      <p>เมนูเย็น +5 บาท</p>
+      <button class="main-btn" value="add">ใส่ตะกร้า</button>
+      <button value="close" formnovalidate>ปิด</button>
+    </form>
+  </dialog>
+  <footer><a href="staff.html">สำหรับพนักงาน</a></footer>
   <script src="app.js"></script>
+  <script src="music.js"></script>
 </body>
 </html>
