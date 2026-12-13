@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butter Bean Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Butter Bean Café</h1>
+    <p>สั่งก่อน ไม่ต้องยืนรอ แล้วค่อยมารับตอนแก้วพร้อม</p>
+    <a href="staff.html">สำหรับพนักงาน</a>
+  </header>
+  <main>
+    <section>
+      <h2>เลือกเครื่องดื่ม</h2>
+      <div id="menu" class="menu"></div>
+    </section>
+    <aside>
+      <form id="order-form">
+        <label>ชื่อเล่น <input id="name" maxlength="30" required></label>
+        <label>ความหวาน
+          <select id="sweet">
+            <option>ไม่หวาน</option>
+            <option selected>หวานน้อย</option>
+            <option>หวานปกติ</option>
+          </select>
+        </label>
+        <p id="picked">ยังไม่ได้เลือกเมนู</p>
+        <button type="submit">สั่งเครื่องดื่ม</button>
+      </form>
+      <div id="ticket" class="ticket" hidden></div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
